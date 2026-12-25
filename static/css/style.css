@@ -1,0 +1,71 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh; overflow: hidden; background: #e9e4cc;
+  font-family: "Segoe Print", "Comic Sans MS", "Comic Neue", cursive; color: #3d3527;
+}
+
+/* ---------- stage (your design) ---------- */
+#stage {
+  position: absolute; left: 50%; top: 50%; width: 1366px; height: 768px;
+  background-size: cover; transform-origin: center;
+}
+#pile, #foreground { position: absolute; inset: 0; pointer-events: none; }
+#pile img { position: absolute; width: 100px; height: 100px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); }
+.hotspot { position: absolute; border: 0; background: transparent; cursor: pointer; border-radius: 40px; }
+.hotspot:hover, .hotspot:focus-visible {
+  outline: none; background: rgba(255, 244, 180, .22); box-shadow: 0 0 35px 12px rgba(255, 220, 90, .4);
+}
+#addBtn { left: 80px; top: 492px; width: 245px; height: 245px; }
+#jarBtn { left: 855px; top: 143px; width: 345px; height: 606px; }
+#counter { position: absolute; left: 855px; width: 345px; top: 748px; text-align: center; font-size: 14px; font-weight: bold; }
+#toast {
+  position: absolute; left: 50%; top: 300px; transform: translateX(-50%); white-space: nowrap;
+  background: #fffaf0; border: 2px solid #b0413e; border-radius: 30px; padding: 10px 24px; font-size: 20px;
+}
+#toast:empty { display: none; }
+
+/* ---------- pop-ups ---------- */
+dialog {
+  margin: auto; border: 0; border-radius: 22px; background: #fff9ec; color: inherit;
+  padding: 20px; max-height: 94vh; box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+dialog::backdrop { background: rgba(60, 50, 30, .5); backdrop-filter: blur(3px); }
+dialog button { font: inherit; cursor: pointer; border: 2px solid #b0413e; background: transparent; color: #b0413e; border-radius: 30px; padding: 6px 20px; }
+dialog button.primary { background: #b0413e; color: #fff; }
+dialog button:disabled { opacity: .5; cursor: wait; }
+
+#writeDialog[open] { animation: pop .25s ease-out; width: min(440px, 94vw); }
+@keyframes pop { from { transform: scale(.7); opacity: 0; } }
+
+#swatches { display: flex; justify-content: center; gap: 14px; margin-bottom: 12px; }
+#swatches button { width: 52px; height: 52px; padding: 0; border: 3px solid transparent; border-radius: 10px; background: center / contain no-repeat; }
+#swatches button[aria-checked="true"] { border-color: #b0413e; }
+
+/* the sticky note itself: your artwork, stretched to a square */
+#sticky, .card { position: relative; background: center / 100% 100% no-repeat; }
+[data-color="sage"]   { --note: url("../img/note-sage.png"); }
+[data-color="blue"]   { --note: url("../img/note-blue.png"); }
+[data-color="pink"]   { --note: url("../img/note-pink.png"); }
+[data-color="yellow"] { --note: url("../img/note-yellow.png"); }
+#sticky, .card { background-image: var(--note); }
+#sticky { width: min(380px, 100%); aspect-ratio: 1; margin: auto; }
+#noteDate { position: absolute; top: 17%; left: 14%; font: inherit; font-size: 14px; border: 0; background: rgba(255,255,255,.55); border-radius: 8px; padding: 2px 8px; }
+#noteText {
+  position: absolute; top: 29%; left: 14%; width: 70%; height: 50%; resize: none;
+  border: 0; background: transparent; outline: none; font: inherit; font-size: 18px; color: inherit;
+}
+#chars { position: absolute; bottom: 14%; left: 14%; font-size: 12px; }
+#formError { color: #a31f1f; text-align: center; min-height: 24px; font-size: 14px; margin: 6px 0; }
+.actions { display: flex; justify-content: space-between; }
+
+#readDialog { width: min(900px, 94vw); }
+#readDialog header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+#noteList { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; max-height: 70vh; overflow-y: auto; }
+.card { aspect-ratio: 1; }
+.card time { position: absolute; top: 17%; left: 14%; font-size: 13px; font-weight: bold; }
+.card p { position: absolute; top: 27%; left: 14%; width: 70%; height: 54%; overflow-y: auto; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#readDialog .card button { position: absolute; right: 14%; bottom: 8%; padding: 0 10px; font-size: 11px; }
+.empty { grid-column: 1 / -1; text-align: center; padding: 40px; }
+
+@media (prefers-reduced-motion: reduce) { #writeDialog[open] { animation: none; } }
