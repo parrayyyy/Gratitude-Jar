@@ -69,3 +69,14 @@ dialog button:disabled { opacity: .5; cursor: wait; }
 .empty { grid-column: 1 / -1; text-align: center; padding: 40px; }
 
 @media (prefers-reduced-motion: reduce) { #writeDialog[open] { animation: none; } }
+
+/* ---------- fill the sides on wide screens ---------- */
+#stage::before {
+  content: ""; position: absolute; z-index: -1; top: 0; left: -517px; width: 2400px; height: 768px;
+  background: url("../img/wide.jpg");
+}
+/* counter stays inside the design, readable over the jar's base */
+#counter {
+  top: 736px; left: 892px; width: 272px; line-height: 24px;
+  background: rgba(255, 250, 240, .85); border-radius: 14px; white-space: nowrap;
+}

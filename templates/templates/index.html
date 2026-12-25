@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gratitude Jar 2027</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- The stage is exactly your 1366x768 design; JS scales it to fit the window -->
+  <main id="stage" style="background-image:url('{{ url_for('static', filename='img/background.jpg') }}')">
+    <div id="pile" aria-hidden="true"></div>
+    <img id="foreground" src="{{ url_for('static', filename='img/foreground.png') }}" alt="">
+    <button id="addBtn" class="hotspot" aria-label="Add a note"></button>
+    <button id="jarBtn" class="hotspot" aria-label="Open the jar and read your notes"></button>
+    <p id="counter"></p>
+    <p id="toast" role="status"></p>
+  </main>
+
+  <!-- Pop-up: write on a sticky note -->
+  <dialog id="writeDialog">
+    <form id="noteForm" novalidate>
+      <div id="swatches" role="radiogroup" aria-label="Sticky note colour"></div>
+      <div id="sticky" data-color="yellow">
+        <input type="date" id="noteDate" aria-label="Date of this memory">
+        <textarea id="noteText" maxlength="{{ max_length }}"
+                  placeholder="Today I am grateful for..." aria-label="Your note"></textarea>
+        <span id="chars">0 / {{ max_length }}</span>
+      </div>
+      <p id="formError" role="alert"></p>
+      <div class="actions">
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="primary" id="putBtn">Put in Jar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Pop-up: read what is inside the jar -->
+  <dialog id="readDialog">
+    <header>
+      <h2>Inside your jar</h2>
+      <button type="button" data-close aria-label="Close">&times;</button>
+    </header>
+    <div id="noteList"></div>
+  </dialog>
+
+  <script src="{{ url_for('static', filename='js/jar.js') }}"></script>
+</body>
+</html>
